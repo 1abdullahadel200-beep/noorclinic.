@@ -1,0 +1,6 @@
+{
+  "name": "أُفق — واجهة مواقع احترافية",
+  "description": "نموذج موقع إلكتروني عربي تفاعلي قابل للتخصيص الفوري للعيادات والشركات والمستشارين لعرض الأعمال وجلب العملاء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

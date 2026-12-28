@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Alexandria", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", "Alexandria", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-noor-ivory: #fdf6f4;
+  --color-noor-blush: #f9ebf0;
+  --color-noor-line: #edd7e0;
+  --color-noor-rose: #d85582;
+  --color-noor-berry: #7d1642;
+  --color-noor-berry-dark: #570e2e;
+  --color-noor-crimson: #b81d38;
+  --color-noor-gold: #f7d170;
+  --color-noor-plum: #340e1f;
+  --color-noor-muted: #6e4a59;
+}
+
+:root {
+  --accent: #d85582;
+  --accent-deep: #7d1642;
+  --accent-crimson: #b81d38;
+  --accent-gold: #f7d170;
+  --accent-plum: #340e1f;
+  --surface-ivory: #fdf6f4;
+  --surface-blush: #f9ebf0;
+  --surface-line: #edd7e0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-ivory);
+  color: var(--accent-plum);
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: gentleFade 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft compositor-only festive snow drift in the Hero section */
+@keyframes snowDrift {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(18px, 440px, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.snow-flake {
+  animation-name: snowDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle Santa hat bob */
+@keyframes hatTilt {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-8deg) translateY(-2px);
+  }
+}
+
+.santa-hat-float {
+  animation: hatTilt 3.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .snow-flake,
+  .santa-hat-float {
+    animation: none;
+  }
+  .snow-flake {
+    display: none;
+  }
+}
